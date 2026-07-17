@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do Life Dashboard</title>
+
+    <!-- Apply stored theme before first paint to prevent flash of incorrect colour -->
+    <script>
+      (function () {
+        try {
+          var theme = JSON.parse(localStorage.getItem("theme"));
+          if (theme === "dark") {
+            document.documentElement.dataset.theme = "dark";
+          }
+        } catch (e) {
+          // localStorage unavailable or invalid JSON — default to light theme
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1 class="app-title">To-Do Life Dashboard</h1>
+      <button
+        id="theme-toggle"
+        class="btn btn--icon"
+        aria-label="Toggle dark mode"
+        type="button"
+      >
+        🌙
+      </button>
+    </header>
+
+    <main>
+      <!-- Greeting Widget -->
+      <section id="greeting-widget" class="widget" aria-label="Greeting">
+        <div id="greeting-text" class="greeting-text" aria-live="polite"></div>
+        <div id="date-display" class="date-display" aria-live="polite"></div>
+        <div id="time-display" class="time-display" aria-live="polite"></div>
+        <form id="name-form" class="name-form" novalidate>
+          <label for="name-input" class="form-label">Your name</label>
+          <div class="name-form__row">
+            <input
+              type="text"
+              id="name-input"
+              class="input"
+              placeholder="Enter your name"
+              maxlength="50"
+              aria-label="Enter your display name"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn--primary" aria-label="Save name">
+              Save
+            </button>
+          </div>
+          <div id="name-error" class="validation-message" role="alert" aria-live="assertive"></div>
+        </form>
+      </section>
+
+      <!-- Focus Timer Widget -->
+      <section id="timer-widget" class="widget" aria-label="Focus Timer">
+        <h2 class="widget__title">Focus Timer</h2>
+        <div id="timer-display" class="timer-display" aria-live="polite" aria-atomic="true">25:00</div>
+        <div id="timer-completion" class="timer-completion" role="status" aria-live="assertive" hidden>
+          Session complete! Great work.
+        </div>
+        <div class="timer-controls">
+          <button
+            id="timer-start"
+            class="btn btn--primary"
+            type="button"
+            aria-label="Start timer"
+          >
+            Start
+          </button>
+          <button
+            id="timer-stop"
+            class="btn btn--secondary"
+            type="button"
+            aria-label="Stop timer"
+            disabled
+          >
+            Stop
+          </button>
+          <button
+            id="timer-reset"
+            class="btn btn--secondary"
+            type="button"
+            aria-label="Reset timer"
+            disabled
+          >
+            Reset
+          </button>
+        </div>
+      </section>
+
+      <!-- To-Do Manager Widget -->
+      <section id="todo-widget" class="widget" aria-label="To-Do Manager">
+        <h2 class="widget__title">To-Do List</h2>
+        <form id="add-task-form" class="add-form" novalidate>
+          <div class="add-form__row">
+            <input
+              type="text"
+              id="task-input"
+              class="input"
+              placeholder="Add a new task…"
+              maxlength="200"
+              aria-label="New task description"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn--primary" aria-label="Add task">
+              Add
+            </button>
+          </div>
+          <div id="task-error" class="validation-message" role="alert" aria-live="assertive"></div>
+        </form>
+        <ul
+          id="task-list"
+          class="task-list"
+          aria-label="Task list"
+          aria-live="polite"
+        ></ul>
+      </section>
+
+      <!-- Quick Links Widget -->
+      <section id="links-widget" class="widget" aria-label="Quick Links">
+        <h2 class="widget__title">Quick Links</h2>
+        <form id="add-link-form" class="add-form" novalidate>
+          <div class="add-form__col">
+            <input
+              type="text"
+              id="link-label-input"
+              class="input"
+              placeholder="Label (e.g. GitHub)"
+              maxlength="30"
+              aria-label="Link display label"
+              autocomplete="off"
+            />
+            <div id="link-label-error" class="validation-message" role="alert" aria-live="assertive"></div>
+            <input
+              type="url"
+              id="link-url-input"
+              class="input"
+              placeholder="URL (e.g. https://github.com)"
+              maxlength="2048"
+              aria-label="Link URL"
+              autocomplete="off"
+            />
+            <div id="link-url-error" class="validation-message" role="alert" aria-live="assertive"></div>
+          </div>
+          <button type="submit" class="btn btn--primary" aria-label="Add link">
+            Add Link
+          </button>
+        </form>
+        <ul
+          id="links-list"
+          class="links-list"
+          aria-label="Quick links list"
+          aria-live="polite"
+        ></ul>
+      </section>
+    </main>
+  </body>
+</html>

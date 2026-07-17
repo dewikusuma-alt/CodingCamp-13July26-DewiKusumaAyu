@@ -1,0 +1,387 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Scaffold project structure and static HTML skeleton": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290277371
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290291531
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290393232
+      }
+    ],
+    "2.1 Write StorageService (`load`, `save`, `loadAll`) with full try/catch error handling": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290278802
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290398058
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290512137
+      }
+    ],
+    "2.2 Declare `AppState` object and `initApp()` bootstrap function": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290279662
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290399197
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290516899
+      }
+    ],
+    "3.1 Write `applyTheme(theme)`, `initTheme()`, and `toggleTheme()` in `js/script.js`": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290279887
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290522845
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290615289
+      }
+    ],
+    "4.1 Write pure helper functions: `getGreetingPrefix(hour)`, `formatDate(date)`, `formatTime(date)`, `validateUserName(str)`": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290281158
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290524020
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290616622
+      }
+    ],
+    "5.1 Write `initGreeting()`, `renderGreeting()`, `startClock()`, `updateClock()`, and `handleNameSubmit(e)`": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290281364
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290641227
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784291415295
+      }
+    ],
+    "6.1 Write `formatTimerDisplay(seconds)` pure function": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290281540
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290642129
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784291281288
+      }
+    ],
+    "6.3 Write `initTimer()`, `renderTimer()`, `startTimer()`, `stopTimer()`, `resetTimer()`, and `tickTimer()`": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290281712
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784291422790
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784291535380
+      }
+    ],
+    "7. Checkpoint — ensure timer and greeting work end-to-end": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290281857
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784291543223
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784291715378
+      }
+    ],
+    "8.1 Write `generateId()`, `validateTaskText(str)`, and `isDuplicateTask(text, excludeId?)` pure functions": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290282008
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290643356
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784291311070
+      }
+    ],
+    "9.1 Write `initTodos()`, `renderTasks()`, `handleAddTask(e)`, `addTask(description)`, and `deleteTask(id)`": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290282161
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784291721273
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784292074269
+      }
+    ],
+    "9.2 Write `toggleTask(id)`, `enterEditMode(id)`, `exitEditMode(id, save)`, and `editTask(id, newText)`": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290282420
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784292083197
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784292379026
+      }
+    ],
+    "10. Checkpoint — ensure todo CRUD works end-to-end": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290282627
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784292397325
+      }
+    ],
+    "11.1 Write `normaliseUrl(url)`, `isDuplicateUrl(url)`, `validateLinkLabel(str)` pure functions": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290282796
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784291722573
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784292075456
+      }
+    ],
+    "11.3 Write `initLinks()`, `renderLinks()`, `handleAddLink(e)`, `addLink(label, url)`, and `deleteLink(id)`": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290282947
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784292086098
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784292380055
+      }
+    ],
+    "12.1 Define CSS custom property tokens on `:root` (light theme defaults) and `[data-theme=\"dark\"]` override block": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290283164
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784291723836
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784292381538
+      }
+    ],
+    "12.2 Style all four widget cards using token-based colours, borders, and surfaces": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290283296
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784292398818
+      }
+    ],
+    "13.1 Write mobile-first base layout (single column, fluid units, min touch targets)": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290283461
+      },
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784292400207
+      }
+    ],
+    "13.2 Write desktop breakpoint layout (≥ 768 px, 2+ column grid)": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290283644
+      }
+    ],
+    "14.1 Add ARIA labels, roles, and keyboard support to all interactive elements in `index.html` and `js/script.js`": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290283930
+      }
+    ],
+    "15. Checkpoint — ensure full application wires together": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290284151
+      }
+    ],
+    "16.1 Create `package.json` with Vitest, fast-check, and @testing-library/dom as devDependencies; configure Vitest to use jsdom environment": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290284289
+      }
+    ],
+    "18. Final checkpoint — full test suite passes": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290284485
+      }
+    ],
+    "2. Implement StorageService and AppState initialisation in `js/script.js`": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290517129
+      }
+    ],
+    "3. Implement Theme Controller": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290615790
+      }
+    ],
+    "4. Implement Greeting Widget helper functions": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784290617287
+      }
+    ],
+    "8. Implement Todo Manager helper functions": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784291311241
+      }
+    ],
+    "5. Implement Greeting Widget — DOM and interactivity": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784291415539
+      }
+    ],
+    "6. Implement Focus Timer": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784291535931
+      }
+    ],
+    "9. Implement Todo Manager — CRUD and DOM rendering": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784292379259
+      }
+    ],
+    "11. Implement Quick Links Manager helper functions and CRUD": [
+      {
+        "executionId": "a4afce82-7874-4ec1-9c42-e9e37716b6d8",
+        "chatSessionId": "sess_7ad3737d-28d0-4a21-923a-f92ec22f3735",
+        "timestamp": 1784292380256
+      }
+    ]
+  }
+}

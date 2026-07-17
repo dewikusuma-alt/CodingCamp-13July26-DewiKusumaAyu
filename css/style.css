@@ -1,0 +1,565 @@
+/* css/style.css — To-Do Life Dashboard */
+
+/* =============================================================================
+   1. CSS CUSTOM PROPERTY TOKENS
+   ============================================================================= */
+
+/**
+ * Light theme defaults (Requirements 13.2, 13.4)
+ * All colour values are defined here as the source of truth.
+ * No component may hard-code a colour — all must consume these tokens.
+ */
+:root {
+  --color-bg:           #f5f5f5;
+  --color-surface:      #ffffff;
+  --color-text:         #1a1a1a;
+  --color-text-muted:   #6b7280;
+  --color-border:       #d1d5db;
+  --color-primary:      #3b82f6;
+  --color-danger:       #ef4444;
+  --color-success:      #22c55e;
+}
+
+/**
+ * Dark theme overrides (Requirements 13.2, 13.3)
+ * Applied when <html data-theme="dark"> is set by the Theme Controller.
+ */
+[data-theme="dark"] {
+  --color-bg:           #111827;
+  --color-surface:      #1f2937;
+  --color-text:         #f9fafb;
+  --color-text-muted:   #9ca3af;
+  --color-border:       #374151;
+  --color-primary:      #60a5fa;
+  --color-danger:       #f87171;
+  --color-success:      #4ade80;
+}
+
+/* =============================================================================
+   2. BOX-SIZING RESET
+   ============================================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =============================================================================
+   3. BASE BODY STYLES
+   Theme switch completes within 200 ms via transitions (Requirement 13.2)
+   ============================================================================= */
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+
+  /* Smooth colour transition for theme switching — target: < 200 ms */
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Extend colour transitions to common elements so every component
+   updates simultaneously when the theme attribute flips. */
+*,
+*::before,
+*::after {
+  transition: background-color 0.15s ease,
+              color 0.15s ease,
+              border-color 0.15s ease;
+}
+
+/* Reset transition on elements where motion would be distracting
+   (e.g., buttons need instant pointer feedback, not colour delays) */
+button,
+input,
+textarea,
+select {
+  transition: background-color 0.15s ease,
+              color 0.15s ease,
+              border-color 0.15s ease,
+              outline 0.1s ease;
+}
+
+/* =============================================================================
+   4. LAYOUT — MOBILE-FIRST (Task 13.1, Requirements 14.1, 14.3, 14.4, 14.6)
+   Single-column, fluid, no horizontal overflow at 320 px.
+   ============================================================================= */
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 1rem;
+  gap: 0;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  /* Pull out of the body padding so it spans full width */
+  margin: -1rem -1rem 0 -1rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.app-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 1rem;
+}
+
+/* =============================================================================
+   5. WIDGET CARDS (Task 12.2, Requirements 13.3, 13.4)
+   Token-based colours — zero hard-coded values.
+   ============================================================================= */
+
+.widget {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  width: 100%;
+  overflow: hidden; /* prevent any child from causing horizontal scroll */
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.widget__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 1rem 0;
+}
+
+/* =============================================================================
+   6. BUTTONS (Task 12.2 + 13.1, Requirements 13.3, 13.4, 14.4)
+   All buttons meet the 44 × 44 px minimum touch target.
+   ============================================================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem; /* 44 px at default 16 px base */
+  min-width: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease,
+              border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.btn:disabled,
+.btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+}
+
+.btn--primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.btn--secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: var(--color-bg);
+}
+
+/* Icon-only button (theme toggle) */
+.btn--icon {
+  padding: 0.5rem;
+  font-size: 1.25rem;
+  background: transparent;
+  border-color: transparent;
+}
+
+.btn--icon:hover {
+  background: var(--color-bg);
+  border-color: var(--color-border);
+}
+
+/* Danger variant for delete actions */
+.btn--danger {
+  background: var(--color-danger);
+  color: #ffffff;
+  border-color: var(--color-danger);
+}
+
+.btn--danger:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+/* =============================================================================
+   7. FORM INPUTS (Task 12.2 + 13.1, Requirements 13.3, 13.4, 14.4)
+   ============================================================================= */
+
+.input {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem; /* 44 px touch target */
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease,
+              color 0.15s ease, outline 0.1s ease;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+  border-color: var(--color-primary);
+}
+
+/* =============================================================================
+   8. FORM LAYOUTS
+   ============================================================================= */
+
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.375rem;
+}
+
+/* Row: input + submit button side by side */
+.name-form__row,
+.add-form__row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.name-form__row .input,
+.add-form__row .input {
+  flex: 1 1 0;
+  min-width: 0; /* allow shrink below content width */
+}
+
+/* Column: stacked inputs (links form) */
+.add-form__col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.name-form,
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* =============================================================================
+   9. VALIDATION MESSAGES (Task 12.2, Requirements 13.3, 13.4)
+   ============================================================================= */
+
+.validation-message,
+.task-edit-error {
+  font-size: 0.8125rem;
+  color: var(--color-danger);
+  min-height: 1.25rem; /* reserve space to avoid layout shift */
+}
+
+/* =============================================================================
+   10. GREETING WIDGET
+   ============================================================================= */
+
+.greeting-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 0.25rem;
+}
+
+.date-display {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.125rem;
+}
+
+.time-display {
+  font-size: 1rem;
+  font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas,
+    monospace;
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+}
+
+/* =============================================================================
+   11. FOCUS TIMER WIDGET
+   ============================================================================= */
+
+.timer-display {
+  font-size: 3.5rem;
+  font-weight: 700;
+  font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas,
+    monospace;
+  color: var(--color-text);
+  text-align: center;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+  line-height: 1;
+}
+
+.timer-completion {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-success);
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+/* hidden utility — used by timer completion indicator */
+[hidden] {
+  display: none !important;
+}
+
+.timer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.timer-controls .btn {
+  flex: 1 1 5rem;
+  max-width: 8rem;
+}
+
+/* =============================================================================
+   12. TODO LIST
+   ============================================================================= */
+
+.task-list,
+.links-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+/* Checkbox meets 44 × 44 touch target */
+.task-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  min-width: 2.75rem;  /* touch target */
+  min-height: 2.75rem; /* touch target */
+  border: 2px solid var(--color-border);
+  border-radius: 0.25rem;
+  background: var(--color-surface);
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.task-checkbox:checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.task-checkbox:checked::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: #ffffff;
+}
+
+.task-checkbox:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.task-text {
+  flex: 1 1 0;
+  font-size: 1rem;
+  color: var(--color-text);
+  word-break: break-word;
+}
+
+.task-item--completed .task-text {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+/* Action buttons for task rows */
+.task-edit-btn,
+.task-delete-btn,
+.link-delete-btn {
+  flex-shrink: 0;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease,
+              border-color 0.15s ease;
+}
+
+.task-edit-btn:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.task-delete-btn:hover,
+.link-delete-btn:hover {
+  background: var(--color-danger);
+  color: #ffffff;
+  border-color: var(--color-danger);
+}
+
+.task-edit-btn:focus-visible,
+.task-delete-btn:focus-visible,
+.link-delete-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Inline edit input */
+.task-edit-input {
+  flex: 1 1 0;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.625rem;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-primary);
+  border-radius: 0.375rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.task-edit-input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* Empty states */
+.task-empty-state,
+.link-empty-state {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+/* =============================================================================
+   13. QUICK LINKS WIDGET
+   ============================================================================= */
+
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.link-item:last-child {
+  border-bottom: none;
+}
+
+.link-anchor {
+  flex: 1 1 0;
+  font-size: 1rem;
+  color: var(--color-primary);
+  text-decoration: none;
+  word-break: break-all;
+  transition: color 0.15s ease, text-decoration 0.15s ease;
+}
+
+.link-anchor:hover {
+  text-decoration: underline;
+}
+
+.link-anchor:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* =============================================================================
+   14. DESKTOP BREAKPOINT PLACEHOLDER
+   (Task 13.2 will populate this block — kept here for file order consistency)
+   ============================================================================= */
+
+/* @media (min-width: 768px) — populated by task 13.2 */
